@@ -2,7 +2,7 @@
 
 React + TypeScript control tower for the FleetMatrix logistics API. This package provides authentication, role-aware navigation, operational dashboards, a live fleet map, and management screens for fleet, drivers, shipments, routes, warehouses, analytics, finance, notifications, audit, and users.
 
-For the complete platform architecture and Docker deployment guide, see the [root README](../README.md).
+For the complete platform architecture and Docker deployment guide, see the [project README](../README.md) and the [repository README](../../README.md).
 
 ## UI Flow
 

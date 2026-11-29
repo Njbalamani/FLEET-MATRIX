@@ -2,6 +2,8 @@
 
 FleetMatrix is an enterprise fleet, logistics, shipment orchestration, and live telemetry platform. It combines a multi-tenant Spring Boot API with a React TypeScript control tower, PostgreSQL persistence, Redis caching, Kafka eventing, and WebSocket-based vehicle tracking.
 
+The deployable project is located in the [`Fleet-Matrix`](Fleet-Matrix/) folder of this repository.
+
 ## Table of Contents
 
 - [Highlights](#highlights)
@@ -141,7 +143,7 @@ From the repository root:
 
 ```powershell
 git clone https://github.com/Njbalamani/FLEET-MATRIX.git Fleet-Matrix
-cd Fleet-Matrix
+cd Fleet-Matrix\Fleet-Matrix
 Copy-Item deploy\.env.example deploy\.env
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
 ```
@@ -150,7 +152,7 @@ On macOS or Linux:
 
 ```bash
 git clone https://github.com/Njbalamani/FLEET-MATRIX.git Fleet-Matrix
-cd Fleet-Matrix
+cd Fleet-Matrix/Fleet-Matrix
 cp deploy/.env.example deploy/.env
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
 ```
@@ -183,6 +185,8 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env down -v
 ```
 
 ## Local Development
+
+Run these commands from the `Fleet-Matrix/Fleet-Matrix` project folder.
 
 ### Backend
 
@@ -277,7 +281,7 @@ The live OpenAPI document is available at `/v3/api-docs`, with Swagger UI at `/s
 
 ## Testing and Quality Checks
 
-Frontend:
+Frontend, from `Fleet-Matrix/frontend`:
 
 ```bash
 npm run typecheck
@@ -285,7 +289,7 @@ npm test -- --run
 npm run build
 ```
 
-Backend:
+Backend, from `Fleet-Matrix/backend`:
 
 ```bash
 ./mvnw -q test
@@ -302,36 +306,40 @@ The repository verifies the frontend typecheck, frontend production build, front
 ## Project Structure
 
 ```text
-Fleet-Matrix/
-├── backend/
-│   ├── Dockerfile
-│   ├── pom.xml
-│   ├── mvnw
-│   └── src/
-│       ├── main/java/com/fleetmatrix/
-│       ├── main/resources/
-│       │   ├── application.yml
-│       │   └── db/migration/
-│       └── test/java/com/fleetmatrix/
-├── frontend/
-│   ├── Dockerfile
-│   ├── nginx.conf
-│   ├── package.json
-│   └── src/
-│       ├── api/
-│       ├── auth/
-│       ├── components/
-│       ├── config/
-│       ├── data/
-│       ├── hooks/
-│       ├── maps/
-│       ├── pages/
-│       ├── realtime/
-│       ├── test/
-│       └── utils/
-└── deploy/
-    ├── .env.example
-    └── docker-compose.yml
+Fleet-Matrix/                         repository root
+├── README.md
+├── LICENSE
+├── .gitignore
+└── Fleet-Matrix/                     deployable project
+    ├── backend/
+    │   ├── Dockerfile
+    │   ├── pom.xml
+    │   ├── mvnw
+    │   └── src/
+    │       ├── main/java/com/fleetmatrix/
+    │       ├── main/resources/
+    │       │   ├── application.yml
+    │       │   └── db/migration/
+    │       └── test/java/com/fleetmatrix/
+    ├── frontend/
+    │   ├── Dockerfile
+    │   ├── nginx.conf
+    │   ├── package.json
+    │   └── src/
+    │       ├── api/
+    │       ├── auth/
+    │       ├── components/
+    │       ├── config/
+    │       ├── data/
+    │       ├── hooks/
+    │       ├── maps/
+    │       ├── pages/
+    │       ├── realtime/
+    │       ├── test/
+    │       └── utils/
+    └── deploy/
+        ├── .env.example
+        └── docker-compose.yml
 ```
 
 ## Troubleshooting
@@ -339,7 +347,7 @@ Fleet-Matrix/
 | Symptom | Check |
 | --- | --- |
 | Frontend shows offline preview | Backend is unreachable; verify API URL and container health |
-| Login fails | Confirm tenant bootstrap and admin credentials in `deploy/.env` |
+| Login fails | Confirm tenant bootstrap and admin credentials in `Fleet-Matrix/deploy/.env` |
 | Database connection fails | Check `DB_URL`, `DB_USER`, `DB_PASSWORD`, and PostgreSQL health |
 | WebSocket does not connect | Confirm nginx `/ws` proxy and backend WebSocket endpoint |
 | Kafka consumers are idle | Check `KAFKA_BOOTSTRAP_SERVERS` and Redpanda logs |
