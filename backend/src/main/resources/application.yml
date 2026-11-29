@@ -1,0 +1,104 @@
+# FleetMatrix backend configuration. Every secret has an environment override.
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: fleetmatrix
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/fleetmatrix}
+    username: ${DB_USER:fleetmatrix}
+    password: ${DB_PASSWORD:fleetmatrix}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+      connection-timeout: 30000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: ${FLYWAY_ENABLED:true}
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+    consumer:
+      group-id: ${KAFKA_CONSUMER_GROUP:fleetmatrix}
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.fleetmatrix.*
+        spring.json.value.default.type: com.fleetmatrix.common.event.DomainEvent
+      auto-offset-reset: earliest
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2s
+  mvc:
+    problemdetails:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+fleetmatrix:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:ChangeThisSecretToALongRandomValueBeforeProductionFleetMatrix2026}
+      access-token-ttl: ${JWT_ACCESS_TTL:900s}
+      refresh-token-ttl: ${JWT_REFRESH_TTL:7d}
+      issuer: fleetmatrix
+  bootstrap:
+    enabled: ${BOOTSTRAP_ENABLED:true}
+    tenant-id: ${BOOTSTRAP_TENANT_ID:11111111-1111-1111-1111-111111111111}
+    tenant-name: ${BOOTSTRAP_TENANT_NAME:Default Tenant}
+    admin-email: ${BOOTSTRAP_ADMIN_EMAIL:admin@fleetmatrix.local}
+    admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:Admin@12345}
+  kafka:
+    topics:
+      shipment-status: fleetmatrix.shipment.status.changed
+      tracking-updated: fleetmatrix.tracking.updated
+      notification: fleetmatrix.notification.created
+      audit: fleetmatrix.audit.recorded
+  gps:
+    mode: ${GPS_MODE:SIMULATED}
+    simulated-interval-ms: ${GPS_SIMULATED_INTERVAL_MS:5000}
+    external-url: ${GPS_EXTERNAL_URL:}
+    external-api-key: ${GPS_EXTERNAL_API_KEY:}
+  routing:
+    provider: ${ROUTING_PROVIDER:OSRM}
+    base-url: ${ROUTING_BASE_URL:https://router.project-osrm.org}
+    api-key: ${ROUTING_API_KEY:}
+  map:
+    provider: ${MAP_PROVIDER:LEAFLET}
+    tile-url: ${MAP_TILE_URL:https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png}
+    attribution: ${MAP_ATTRIBUTION:© OpenStreetMap contributors}
